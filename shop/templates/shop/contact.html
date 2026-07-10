@@ -1,0 +1,108 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Contacto - Luminosa{% endblock %}
+
+{% block content %}
+<section class="contact-page-container reveal">
+  {% if product %}
+  <div class="contact-grid">
+    <div class="order-summary-card">
+      <span class="summary-badge">Tu Solicitud</span>
+      <div class="summary-product">
+        {% load static %}
+        <div class="summary-product__img">
+          <img src="{% static product.image %}" alt="{{ product.name }}">
+        </div>
+        <div class="summary-product__info">
+          <h2 class="summary-product__name">{{ product.name }}</h2>
+          <p class="summary-product__tagline">{{ product.tagline }}</p>
+          <p class="summary-product__price">${{ product.price }} MXN</p>
+        </div>
+      </div>
+      <div class="summary-features">
+        <div class="summary-feature">
+          <i class="ph ph-shield-check"></i>
+          <div>
+            <h4>Florería Luminosa</h4>
+            <p>Arreglos curados artesanalmente</p>
+          </div>
+        </div>
+        <div class="summary-feature">
+          <i class="ph ph-truck"></i>
+          <div>
+            <h4>Envío Express</h4>
+            <p>Mismo día o fecha programada</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="contact-form-side">
+      <h1 class="section__headline" style="text-align: left; font-size: clamp(2rem, 3.5vw, 2.5rem); margin-inline: 0;">Finaliza tu Pedido</h1>
+      <p class="section__subtext" style="margin-top: 0.5rem; text-align: left; margin-bottom: 2rem; max-width: none;">
+        Por favor ingresa tus datos para coordinar el pago y envío.
+      </p>
+
+      <form method="post" class="contact-form" novalidate>
+        {% csrf_token %}
+        <div class="form-group">
+          <label for="id_name">Nombre Completo</label>
+          {{ form.name }}
+          {% if form.name.errors %}
+          <p class="form-errors">{{ form.name.errors.0 }}</p>
+          {% endif %}
+        </div>
+        <div class="form-group">
+          <label for="id_email">Correo Electrónico</label>
+          {{ form.email }}
+          {% if form.email.errors %}
+          <p class="form-errors">{{ form.email.errors.0 }}</p>
+          {% endif %}
+        </div>
+        <div class="form-group">
+          <label for="id_message">Detalles del Pedido</label>
+          {{ form.message }}
+          {% if form.message.errors %}
+          <p class="form-errors">{{ form.message.errors.0 }}</p>
+          {% endif %}
+        </div>
+        <button type="submit" class="btn btn--primary">Confirmar Pedido</button>
+      </form>
+    </div>
+  </div>
+  {% else %}
+  <div class="contact-section">
+    <h1 class="section__headline">Hablemos</h1>
+    <p class="section__subtext" style="margin-inline: auto;">
+      Cuéntanos la ocasión y te respondemos en menos de 24 horas.
+    </p>
+
+    <form method="post" class="contact-form" novalidate>
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="id_name">Nombre Completo</label>
+        {{ form.name }}
+        {% if form.name.errors %}
+        <p class="form-errors">{{ form.name.errors.0 }}</p>
+        {% endif %}
+      </div>
+      <div class="form-group">
+        <label for="id_email">Correo Electrónico</label>
+        {{ form.email }}
+        {% if form.email.errors %}
+        <p class="form-errors">{{ form.email.errors.0 }}</p>
+        {% endif %}
+      </div>
+      <div class="form-group">
+        <label for="id_message">Mensaje</label>
+        {{ form.message }}
+        {% if form.message.errors %}
+        <p class="form-errors">{{ form.message.errors.0 }}</p>
+        {% endif %}
+      </div>
+      <button type="submit" class="btn btn--primary">Enviar mensaje</button>
+    </form>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

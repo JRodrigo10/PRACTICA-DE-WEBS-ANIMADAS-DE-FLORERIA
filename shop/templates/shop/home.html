@@ -1,0 +1,142 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}Luminosa - Flores elegantes{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero__content">
+    <h1 class="hero__headline">Flores que hablan por ti.</h1>
+    <p class="hero__subtext">
+      Arreglos curados a mano con flores de importación.
+      Entrega el mismo día en la ciudad.
+    </p>
+    <div class="hero__actions">
+      <a href="{% url 'shop:catalog' %}" class="btn btn--primary">Ver catálogo</a>
+      <a href="{% url 'shop:contact' %}" class="btn btn--secondary">Pedir arreglo</a>
+    </div>
+  </div>
+  <div class="hero__visual">
+    <img
+      src="{% static 'shop/images/hero-flowers.png' %}"
+      alt="Arreglo floral elegante con peonías blancas y rosas blush"
+      width="800"
+      height="600"
+    >
+  </div>
+</section>
+
+<!-- SCROLL-DRIVEN VIDEO SECTION -->
+<section class="scroll-video" id="scroll-video" aria-label="Recorrido de flores">
+  <div class="scroll-video__pin">
+    <div class="scroll-video__stage">
+      <div class="scroll-video__features" aria-live="polite">
+        <article class="scroll-feature" data-start="0" data-end="0.2">
+          <p class="scroll-feature__value">Importadas</p>
+          <h3 class="scroll-feature__title">Flores de primera calidad</h3>
+          <p class="scroll-feature__text">Cada tallo es seleccionado en mercados matutinos internacionales.</p>
+        </article>
+        <article class="scroll-feature" data-start="0.2" data-end="0.4">
+          <p class="scroll-feature__value">Artesanal</p>
+          <h3 class="scroll-feature__title">Curado a mano</h3>
+          <p class="scroll-feature__text">Nuestros floristas dedican tiempo a cada arreglo con precisión.</p>
+        </article>
+        <article class="scroll-feature" data-start="0.4" data-end="0.6">
+          <p class="scroll-feature__value">Duración</p>
+          <h3 class="scroll-feature__title">Frescas por más tiempo</h3>
+          <p class="scroll-feature__text">Tratamientos especiales que extienden la vida de las flores.</p>
+        </article>
+        <article class="scroll-feature" data-start="0.6" data-end="0.8">
+          <p class="scroll-feature__value">Personalización</p>
+          <h3 class="scroll-feature__title">Únicos y exclusivos</h3>
+          <p class="scroll-feature__text">Cada arreglo es diseñado según la ocasión y preferencias.</p>
+        </article>
+        <article class="scroll-feature" data-start="0.8" data-end="1.0">
+          <p class="scroll-feature__value">Garantía</p>
+          <h3 class="scroll-feature__title">Satisfacción total</h3>
+          <p class="scroll-feature__text">Si no quedas satisfecho, reemplazamos tu arreglo sin costo.</p>
+        </article>
+      </div>
+
+      <div class="scroll-video__media">
+        <div class="scroll-video__loader" id="scrollVideoLoader" aria-hidden="true">
+          <div class="scroll-video__loader-track">
+            <div class="scroll-video__loader-bar" id="scrollVideoLoaderBar"></div>
+          </div>
+          <p class="scroll-video__loader-text">Cargando animación</p>
+        </div>
+        <canvas class="scroll-video__canvas" id="scrollVideoCanvas" aria-hidden="true"></canvas>
+        <video
+          class="scroll-video__source"
+          id="scrollVideoSource"
+          src="{% static 'shop/videos/video.mp4' %}"
+          preload="auto"
+          muted
+          playsinline
+          aria-hidden="true"
+        ></video>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- END SCROLL-DRIVEN VIDEO SECTION -->
+
+<section class="section container reveal">
+  <h2 class="section__headline">Selección de la semana</h2>
+  <p class="section__subtext">
+    Tres composiciones elegidas por nuestro equipo de floristas.
+  </p>
+
+  <div class="bento">
+    {% for product in featured %}
+    <a
+      href="{% url 'shop:product_detail' product.slug %}"
+      class="bento__cell {% if forloop.first %}bento__cell--large{% elif forloop.last %}bento__cell--small{% else %}bento__cell--medium{% endif %}"
+    >
+      <img src="{% static product.image %}" alt="{{ product.name }}">
+      <div class="bento__overlay">
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.tagline }}</p>
+        <span class="price">${{ product.price }}</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section container reveal">
+  <div class="feature-split">
+    <div class="feature-split__visual">
+      <img
+        src="{% static 'shop/images/bouquet-orchid.png' %}"
+        alt="Orquídea blanca con cinta de seda"
+        width="600"
+        height="600"
+      >
+    </div>
+    <div>
+      <h2 class="section__headline">Cada detalle importa.</h2>
+      <p class="section__subtext">
+        Desde la selección de tallos hasta la presentación final,
+        cada arreglo pasa por un proceso de curación artesanal.
+      </p>
+      <ul class="feature-split__list">
+        <li>Flores frescas de mercado matutino</li>
+        <li>Empaque de regalo incluido</li>
+        <li>Tarjeta personalizada sin costo</li>
+        <li>Entrega en 3 horas dentro de la ciudad</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section container reveal" style="text-align: center;">
+  <h2 class="section__headline" style="margin-inline: auto;">¿Listo para sorprender?</h2>
+  <p class="section__subtext" style="margin-inline: auto;">
+    Cuéntanos la ocasión y preparamos algo único para ti.
+  </p>
+  <div style="margin-top: 2rem;">
+    <a href="{% url 'shop:contact' %}" class="btn btn--primary">Pedir arreglo</a>
+  </div>
+</section>
+{% endblock %}

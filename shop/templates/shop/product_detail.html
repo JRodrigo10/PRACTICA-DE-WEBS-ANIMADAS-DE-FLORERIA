@@ -1,0 +1,83 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} - Luminosa{% endblock %}
+
+{% block content %}
+<div class="container product-detail reveal">
+  <div class="product-detail__image">
+    <img src="{% static product.image %}" alt="{{ product.name }}">
+  </div>
+  <div>
+    <h1 class="product-detail__name">{{ product.name }}</h1>
+    <p class="product-detail__tagline">{{ product.tagline }}</p>
+    <p class="product-detail__price">${{ product.price }} MXN</p>
+    <p class="product-detail__description">{{ product.description }}</p>
+
+    <form action="{% url 'shop:contact' %}" method="get" class="product-configurator">
+      <input type="hidden" name="producto" value="{{ product.slug }}">
+
+      <div class="config-group">
+        <span class="config-label">Selección de Empaque</span>
+        <div class="config-options">
+          <label class="config-option">
+            <input type="radio" name="empaque" value="Envoltura de Papel" checked>
+            <span class="config-option__box">
+              <span class="config-option__title">Envoltura de Papel</span>
+              <span class="config-option__desc">Papel artesanal y listón de seda</span>
+            </span>
+          </label>
+          <label class="config-option">
+            <input type="radio" name="empaque" value="Caja Premium">
+            <span class="config-option__box">
+              <span class="config-option__title">Caja Premium</span>
+              <span class="config-option__desc">Caja rígida protectora blanca</span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div class="config-group">
+        <label for="fecha" class="config-label">Fecha de Entrega</label>
+        <div class="config-date-wrapper">
+          <i class="ph ph-calendar-blank"></i>
+          <input type="date" id="fecha" name="fecha" required>
+        </div>
+      </div>
+
+      <div class="config-group">
+        <label for="nota" class="config-label">Dedicatoria en Tarjeta (Opcional)</label>
+        <textarea id="nota" name="nota" rows="2" placeholder="Escribe un mensaje para adjuntar al arreglo..."></textarea>
+      </div>
+
+      <div class="product-detail__actions">
+        <button type="submit" class="btn btn--primary">
+          <i class="ph ph-shopping-bag" style="margin-right: 0.5rem; font-size: 1.1rem; vertical-align: middle;"></i>
+          Pedir arreglo
+        </button>
+        <a href="{% url 'shop:catalog' %}" class="btn btn--secondary">Volver</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% if related %}
+<section class="section container reveal">
+  <h2 class="section__headline">También te puede gustar</h2>
+  <div class="product-grid">
+    {% for item in related %}
+    <a href="{% url 'shop:product_detail' item.slug %}" class="product-card">
+      <div class="product-card__image">
+        <img src="{% static item.image %}" alt="{{ item.name }}">
+      </div>
+      <div class="product-card__body">
+        <h2 class="product-card__name">{{ item.name }}</h2>
+        <p class="product-card__tagline">{{ item.tagline }}</p>
+        <p class="product-card__price">${{ item.price }}</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

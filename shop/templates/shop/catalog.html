@@ -1,0 +1,49 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}Catálogo - Luminosa{% endblock %}
+
+{% block content %}
+<div class="container page-header reveal">
+  <h1 class="section__headline">Catálogo</h1>
+  <p class="section__subtext">
+    Arreglos disponibles para entrega hoy.
+  </p>
+
+  <div class="filters">
+    <a
+      href="{% url 'shop:catalog' %}"
+      class="filter-pill {% if not active_category %}is-active{% endif %}"
+    >Todos</a>
+    {% for cat in categories %}
+    <a
+      href="{% url 'shop:catalog' %}?categoria={{ cat.slug }}"
+      class="filter-pill {% if active_category.slug == cat.slug %}is-active{% endif %}"
+    >{{ cat.name }}</a>
+    {% endfor %}
+  </div>
+</div>
+
+<section class="section container reveal" style="padding-top: 0;">
+  {% if products %}
+  <div class="product-grid">
+    {% for product in products %}
+    <a href="{% url 'shop:product_detail' product.slug %}" class="product-card">
+      <div class="product-card__image">
+        <img src="{% static product.image %}" alt="{{ product.name }}">
+      </div>
+      <div class="product-card__body">
+        <h2 class="product-card__name">{{ product.name }}</h2>
+        <p class="product-card__tagline">{{ product.tagline }}</p>
+        <p class="product-card__price">${{ product.price }}</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p style="color: var(--text-secondary); margin-top: 2rem;">
+    No hay productos en esta categoría por ahora.
+  </p>
+  {% endif %}
+</section>
+{% endblock %}
